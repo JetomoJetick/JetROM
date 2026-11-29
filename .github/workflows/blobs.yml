@@ -3,7 +3,7 @@ name: Update prebuilt blobs
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "0 12 * * *" # Запуск раз в день (можно поменять на 1 раз в неделю: "0 12 * * 1")
 
 permissions:
   contents: write
@@ -21,34 +21,89 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # ==========================================
+          # БЛОК 4.0.2 (Новый скрипт, JDK 17, device + firmware)
+          # ==========================================
           - module: "Galaxy A53 5G (a53xtfn)"
             device: "a53xtfn"
             firmware: "SM-S536DL/TFA/352574701234567"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy A73 5G (a73xqxx)"
             device: "a73xqxx"
             firmware: "SM-A736B/XME/352828291234563"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy S22 Ultra (Snapdragon) (b0qxxx)"
             device: "b0qxxx"
             firmware: "SM-S908E/TUR/350280381234560"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy S22 Ultra (Exynos) (b0sxxx)"
             device: "b0sxxx"
             firmware: "SM-S908B/EUX/353074281234565"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy Z Flip4 (b4qxxx)"
             device: "b4qxxx"
             firmware: "SM-F721B/BTE/350525851234569"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy Tab A9+ 5G (gta9pxxx)"
             device: "gta9pxxx"
             firmware: "SM-X216B/EUX/352862571234563"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy S21 FE 5G (Snapdragon) (r9qxxx)"
             device: "r9qxxx"
             firmware: "SM-G990B/EUX/353718681234563"
+            script_version: "new"
+            jdk_version: "17"
           - module: "Galaxy S21 FE 5G (Exynos) (r9sxxx)"
             device: "r9sxxx"
             firmware: "SM-G990E/THL/355798871234563"
+            script_version: "new"
+            jdk_version: "17"
+
+          # ==========================================
+          # БЛОК 3.1.1 (Старый скрипт, JDK 21, только path)
+          # ==========================================
+          - module: "Galaxy A26 (a26xxx)"
+            path: "prebuilts/samsung/a26xxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy Flip 7 FE (b7rxxx)"
+            path: "prebuilts/samsung/b7rxxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy S23 Ultra (dm3qxxx)"
+            path: "prebuilts/samsung/dm3qxxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy S24 (e1sxxx)"
+            path: "prebuilts/samsung/e1sxxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy S24+ (e2sxxx)"
+            path: "prebuilts/samsung/e2sxxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy Tab S10 FE (gts10fewifixx)"
+            path: "prebuilts/samsung/gts10fewifixx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy S21 Ultra (p3sxxx)"
+            path: "prebuilts/samsung/p3sxxx"
+            script_version: "old"
+            jdk_version: "21"
+          - module: "Galaxy S23 FE (r11sxxx)"
+            path: "prebuilts/samsung/r11sxxx"
+            script_version: "old"
+            jdk_version: "21"
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           submodules: 'recursive'
 
@@ -72,44 +127,66 @@ jobs:
         run: |
           sudo apt update
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
-            libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp
+            p7zip-full jq attr ccache clang ffmpeg golang libbz2-dev \
+            libbrotli-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
+            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp pcre2-utils
           sudo modprobe erofs f2fs
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/artisanrom_platform.pk8
-          echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/artisanrom_platform.x509.pem
-          echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/artisanrom_ota.pk8
-          echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/artisanrom_ota.x509.pem
+          
+          # Ключи (используем твои секреты, не важно как они называются внутри)
+          echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/platform.pk8
+          echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/platform.x509.pem
+          
+          # Проверяем наличие OTA ключей, чтобы не упасть, если их нет в секретах
+          if [ -n "${{ secrets.OTA_KEY_PK8 }}" ]; then
+            echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/ota.pk8
+            echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/ota.x509.pem
+          fi
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
+      - name: Set up JDK ${{ matrix.jdk_version }}
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: ${{ matrix.jdk_version }}
           cache: 'gradle'
 
       - name: Build dependencies
         run: |
-          source ./buildenv.sh y2s
+          source ./buildenv.sh z3s
           ./scripts/build_dependencies.sh
 
       - name: Update prebuilt blobs
         run: |
-          source ./buildenv.sh y2s
-          ./scripts/internal/update_prebuilt_blobs.sh "${{ matrix.device }}" "${{ matrix.firmware }}"
-          echo "PDA_BUILD=$(cat "./prebuilts/samsung/${{ matrix.device }}/.current" | cut -d "/" -f "1")" >> "$GITHUB_ENV"
+          source ./buildenv.sh z3s
+          
+          if [[ "${{ matrix.script_version }}" == "new" ]]; then
+            echo "--- ЗАПУСК НОВОГО СКРИПТА (4.0.2) ---"
+            ./scripts/internal/update_prebuilt_blobs.sh "${{ matrix.device }}" "${{ matrix.firmware }}"
+            TARGET_PATH="./prebuilts/samsung/${{ matrix.device }}"
+          else
+            echo "--- ЗАПУСК СТАРОГО СКРИПТА (3.1.1) ---"
+            # Переименуй старый скрипт в update_prebuilt_blobs_legacy.sh и положи в ту же папку
+            ./scripts/internal/update_prebuilt_blobs_legacy.sh "${{ matrix.path }}"
+            TARGET_PATH="./${{ matrix.path }}"
+          fi
+          
+          if [ -f "$TARGET_PATH/.current" ]; then
+            echo "PDA_BUILD=$(cat "$TARGET_PATH/.current" | cut -d "/" -f "1")" >> "$GITHUB_ENV"
+          else
+            echo "PDA_BUILD=unknown" >> "$GITHUB_ENV"
+          fi
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           add-paths: |
-            prebuilts/samsung/${{ matrix.device }}
-          commit-message: 'prebuilts/samsung/${{ matrix.device }}: update blobs to ${{ env.PDA_BUILD }}'
+            ${{ matrix.script_version == 'new' && format('prebuilts/samsung/{0}', matrix.device) || matrix.path }}
+          commit-message: '${{ matrix.module }}: update blobs to ${{ env.PDA_BUILD }}'
           committer: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
-          branch: 'prebuilts/samsung/${{ matrix.device }}'
+          branch: 'update/${{ matrix.module }}'
           delete-branch: true
-          title: 'Update prebuilts/samsung/${{ matrix.device }} blobs to ${{ env.PDA_BUILD }}'
+          title: 'Update ${{ matrix.module }} blobs to ${{ env.PDA_BUILD }}'
           body: ''
