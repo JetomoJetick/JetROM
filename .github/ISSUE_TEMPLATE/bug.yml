@@ -1,5 +1,5 @@
 name: "Bug Report"
-description: "Report a reproducible issue with ArtisanROM"
+description: "Report a reproducible issue with JetROM"
 title: "[BUG] "
 labels: ["bug"]
 
@@ -7,32 +7,32 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your interest in ArtisanROM.
+        Thank you for your interest in JetROM.
         To help us resolve your issue efficiently, please provide all required information below.
 
         Before submitting, make sure this is **not a duplicate report**.
-        Search existing issues: https://github.com/ArtisanROM/ArtisanROM/issues/
+        Search existing issues: https://github.com/JetomoJetick/JetROM/issues/
 
         Please ensure you have also read the **Wiki** for installation steps, known issues, and troubleshooting.
 
   - type: input
     attributes:
-      label: "ArtisanROM version"
-      placeholder: "4.0.0-official"
+      label: "JetROM version"
+      placeholder: "4.0.2-official"
     validations:
       required: true
 
   - type: input
     attributes:
       label: "Device name"
-      placeholder: "Galaxy S20 5G"
+      placeholder: "Galaxy S10"
     validations:
       required: true
 
   - type: input
     attributes:
       label: "Device model number"
-      placeholder: "SM-G981B"
+      placeholder: "SM-G973F"
     validations:
       required: true
 
