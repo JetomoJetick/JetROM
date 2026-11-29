@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [c1s, c2s, r8s, x1s, y2s, z3s]
+        target: [beyond1lte]
 
     steps:
       - name: Checkout repo
@@ -54,10 +54,14 @@ jobs:
       - name: Set up build environment
         run: |
           sudo apt update
+          kernel="$(uname -r)"
+          if (( ${kernel%%.*} < 7 )); then
+            DEBIAN_FRONTEND=noninteractive sudo apt install -yq "linux-modules-extra-${kernel}"
+          fi
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
             attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
             libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp \
+            libzstd-dev lld protobuf-compiler webp \
             build-essential g++-aarch64-linux-gnu gcc-aarch64-linux-gnu python-is-python3 python3 wget
           wget https://raw.githubusercontent.com/kdrag0n/kramflash/refs/heads/master/mkbootimg.py && sudo ln -sf $(pwd)/mkbootimg.py /usr/bin/mkbootimg && chmod +x /usr/bin/mkbootimg
           sudo modprobe erofs f2fs
@@ -67,7 +71,7 @@ jobs:
           echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > security/artisanrom_platform.x509.pem
           echo -n "${{ secrets.OTA_KEY_PK8 }}" | base64 --decode > security/artisanrom_ota.pk8
           echo -n "${{ secrets.OTA_KEY_PEM }}" | base64 --decode > security/artisanrom_ota.x509.pem
-
+      
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
