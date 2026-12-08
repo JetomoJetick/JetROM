@@ -169,6 +169,12 @@ elif [ "$1" ]; then
 fi
 
 if $ANDROID_TOOLS; then
+	LOG "- Checking for abseil log macro fix"
+    if ! git -C "$SRC_DIR/external/android-tools" apply --check "$SRC_DIR/external/patches/android-tools/0001-fix-absl-log-macros.patch" &>/dev/null; then
+        LOG "- Applying abseil log macro fix to android-tools"
+        git -C "$SRC_DIR/external/android-tools" apply "$SRC_DIR/external/patches/android-tools/0001-fix-absl-log-macros.patch" || exit 1
+    fi
+
     ANDROID_TOOLS_CMDS=(
         "git submodule foreach --recursive \"git am --abort || true\""
         "cmake -B \"build\" $(GET_CMAKE_FLAGS) -DANDROID_TOOLS_USE_BUNDLED_FMT=ON -DANDROID_TOOLS_USE_BUNDLED_LIBUSB=ON"
