@@ -1,4 +1,4 @@
-id=camera
-name=Camera patches
+id=mass_cam
+name=Low-end Samsung Camera app
 author=salvogiangri
-description=Applies camera-specific patches in work dir.
+description=Checks for target camera app variant and replace accordingly if required.

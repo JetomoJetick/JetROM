@@ -88,6 +88,11 @@ EXTRACT_KERNEL_IMAGE() {
 }
 
 EXTRACT_KERNEL_MODULES() {
+    # Добавляем проверку: если файла vendor_boot.img нет, тихо выходим
+    if [ ! -f "$WORK_DIR/kernel/vendor_boot.img" ]; then
+        return 0
+    fi
+
     if [ -d "$TMP_DIR" ]; then
         EVAL "rm -rf \"$TMP_DIR\""
     fi

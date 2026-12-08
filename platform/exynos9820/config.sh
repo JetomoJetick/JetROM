@@ -16,7 +16,7 @@ TARGET_CACHE_PARTITION_SIZE=629145600
 # Dynamic partitions
 # S10 (beyond1lte) uses physical partitions (system/vendor/product/odm)
 # instead of a single super partition, so these are likely unused.
-# TARGET_USE_DYNAMIC_PARTITIONS=false
+TARGET_USE_DYNAMIC_PARTITIONS=false
 # TARGET_SUPER_PARTITION_SIZE=0
 # TARGET_SUPER_GROUP_NAME=""
 

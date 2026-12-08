@@ -28,3 +28,6 @@
 [submodule "external/omcdecoder"]
 	path = external/omcdecoder
 	url = https://github.com/soulr344/OMCDecoder.git
+[submodule "external/OMCDecoder"]
+	path = external/OMCDecoder
+	url = https://github.com/soulr344/OMCDecoder.git
