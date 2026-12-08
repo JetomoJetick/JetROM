@@ -169,10 +169,24 @@ elif [ "$1" ]; then
 fi
 
 if $ANDROID_TOOLS; then
-	LOG "- Checking for abseil log macro fix"
-    if ! git -C "$SRC_DIR/external/android-tools" apply --check "$SRC_DIR/external/patches/android-tools/0001-fix-absl-log-macros.patch" &>/dev/null; then
+    LOG "- Checking for abseil log macro fix"
+    
+    # Проверяем, не применён ли уже фикс (ищем строку в sysdeps.h)
+    if ! grep -q "google/protobuf/descriptor.h" "$SRC_DIR/external/android-tools/vendor/adb/sysdeps.h"; then
         LOG "- Applying abseil log macro fix to android-tools"
-        git -C "$SRC_DIR/external/android-tools" apply "$SRC_DIR/external/patches/android-tools/0001-fix-absl-log-macros.patch" || exit 1
+        
+        # Добавляем sysdeps.h в самое начало mdns_tracker.cpp
+        sed -i '1s/^/#include "sysdeps.h"\n/' "$SRC_DIR/external/android-tools/vendor/adb/client/mdns_tracker.cpp"
+        
+        # Вставляем заголовок protobuf перед проверкой _WIN32 в sysdeps.h
+        sed -i '/#if defined(_WIN32)/i\
+// Include protobuf headers first, because they expose Abseil LOG/VLOG macros\
+#if __has_include("google\/protobuf\/descriptor.h")\
+#include "google\/protobuf\/descriptor.h"\
+#endif\
+' "$SRC_DIR/external/android-tools/vendor/adb/sysdeps.h"
+    else
+        LOG "- Abseil log macro fix is already applied"
     fi
 
     ANDROID_TOOLS_CMDS=(
