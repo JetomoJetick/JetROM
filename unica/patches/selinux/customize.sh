@@ -13,6 +13,7 @@ heatmap_default_exec
 
 DUPLICATES+="
 init.svc.vendor.wvkprov_server_hal
+ro.telephony.sim_slots.count
 "
 
 # One UI 7.0 additions
