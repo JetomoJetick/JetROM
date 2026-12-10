@@ -1,5 +1,5 @@
 > [!NOTE]
-> **Project Status:** JetROM *Aether* is currently in active testing. Development is temporarily slowed down due to limited free time, but work on the port is ongoing and updates will follow soon. Successful boots - 0
+> **Project Status:** JetROM *Aether* is currently in active testing. Development is temporarily slowed down due to limited free time, but work on the port is ongoing and updates will follow soon. I have one working version on my phone.
 
 <h1 align="center">
   <img loading="lazy" src="readme-res/bannerjetrom.png"/>
