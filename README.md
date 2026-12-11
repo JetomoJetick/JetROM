@@ -159,3 +159,5 @@ A special thanks goes to the following for their invaluable contributions in no 
 - [ArtisanROM Archive Org](https://github.com/ArtisanROM-archive)
 - [Old Sixteen branch](https://github.com/ArtisanROM-archive/ArtisanROM_old)
 
+> [!NOTE]
+> Project was made with using AI!
