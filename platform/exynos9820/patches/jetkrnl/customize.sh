@@ -1,6 +1,6 @@
 # [
 JETKRNL_REPO="https://github.com/JetomoJetick/JetROM-Kernel-Exynos9820"
-JETKRNL_BRANCH="main"
+JETKRNL_BRANCH="bpf-backport"
 
 BUILD_KERNEL()
 {

@@ -37,6 +37,13 @@ while IFS= read -r f; do
         fi
         LOG_STEP_OUT
     elif [[ "$f" == "SystemUI"* ]]; then
+        if [[ "$TARGET_CODENAME" == "beyond1lte" ]]; then
+            LOG "- Setting status_bar_padding_end for right punch-hole cutout"
+            local OVERLAY_RES="$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res"
+            mkdir -p "$OVERLAY_RES/values" "$OVERLAY_RES/values-land"
+            printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <dimen name=\"status_bar_icons_padding_end\">63.5dp</dimen>\n    <dimen name=\"status_bar_padding_end\">63.5dp</dimen>\n    <dimen name=\"status_bar_padding_start\">18.0dp</dimen>\n    <dimen name=\"privacy_dot_margin_start\">1.5dp</dimen>\n</resources>\n" > "$OVERLAY_RES/values/dimens.xml"
+            printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <dimen name=\"status_bar_icons_padding_end\">14.0dp</dimen>\n    <dimen name=\"status_bar_padding_end\">14.0dp</dimen>\n    <dimen name=\"status_bar_padding_start\">18.0dp</dimen>\n    <dimen name=\"privacy_dot_margin_start\">4.0dp</dimen>\n</resources>\n" > "$OVERLAY_RES/values-land/dimens.xml"
+        fi
         EVAL "rm -f \"$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/public.xml\""
         if $TARGET_CAMERA_SUPPORT_CUTOUT_PROTECTION && \
                 ! grep -q "config_enableDisplayCutoutProtection" "$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/bools.xml" 2> /dev/null; \

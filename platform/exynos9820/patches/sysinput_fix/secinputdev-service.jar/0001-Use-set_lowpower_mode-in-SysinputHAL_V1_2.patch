@@ -1,0 +1,214 @@
+--- a/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali
++++ b/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali
+@@ -3947,6 +3947,29 @@
+ 
+     move v0, v2
+ 
++    const-string v3, "fod_enable,1"
++
++    invoke-virtual {p2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_force_lpm0
++
++    const-string v3, "set_aod_rect,0,0,0,0"
++
++    invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_skip_lpm0
++
++    :cond_force_lpm0
++    const-string v3, "set_lowpower_mode,0"
++
++    invoke-interface {v1, p1, v3}, Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;->runTspCmdNoRead(ILjava/lang/String;)I
++
++    :cond_skip_lpm0
++
+     .line 323
+     monitor-exit v1
+     :try_end_1
+@@ -4402,156 +4425,57 @@
+ .end method
+ 
+ .method protected setTspEnable(IIZ)I
+-    .locals 5
++    .locals 3
+     .param p1, "devid"    # I
+     .param p2, "enable"    # I
+     .param p3, "isBefore"    # Z
+ 
+-    .line 546
+-    const/4 v0, -0x7
++    const/4 v0, 0x2
++
++    if-ne p2, v0, :cond_off
+ 
+-    .line 548
+-    .local v0, "ret":I
+     :try_start_0
+-    invoke-direct {p0}, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;->getService()Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;
++    new-instance v0, Ljava/io/FileOutputStream;
+ 
+-    move-result-object v1
++    const-string v1, "/sys/class/sec/tsp/input/enabled"
+ 
+-    .line 549
+-    .local v1, "hal":Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;
+-    if-nez v1, :cond_0
++    invoke-direct {v0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/lang/String;)V
+ 
+-    .line 550
+-    const/4 v2, -0x3
++    const/16 v1, 0x31
+ 
+-    return v2
++    invoke-virtual {v0, v1}, Ljava/io/FileOutputStream;->write(I)V
+ 
+-    .line 552
+-    :cond_0
+-    monitor-enter v1
++    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+-    .line 553
+-    :try_start_1
+-    invoke-interface {v1, p1, p2, p3}, Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;->setTspEnable(IIZ)I
+-
+-    move-result v2
+-
+-    move v0, v2
+-
+-    .line 554
+-    monitor-exit v1
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    .line 555
+-    :try_start_2
+-    iget-object v2, p0, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;->TAG:Ljava/lang/String;
+-
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v4, "setTspEnable("
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    invoke-static {p1}, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHALInterface$Device;->getDeviceFromInt(I)Lcom/samsung/android/hardware/secinputdev/hal/SysinputHALInterface$Device;
+-
+-    move-result-object v4
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    const-string v4, "),"
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    const-string v4, ","
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    move-result-object v3
+-
+-    const-string v4, " ret="
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :catch_0
++    const-string v0, "set_lowpower_mode,0"
+ 
+-    move-result-object v3
++    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;->runTspCmdNoRead(ILjava/lang/String;)I
+ 
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    move-result v0
+ 
+-    move-result-object v3
++    return v0
+ 
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    :cond_off
++    if-nez p3, :cond_ret
+ 
+-    move-result-object v3
++    const/4 v0, 0x1
+ 
+-    invoke-static {v2, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_2
+-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
++    if-ne p2, v0, :cond_ret
+ 
+-    .line 558
+-    nop
++    const-string v0, "set_lowpower_mode,1"
+ 
+-    .end local v1    # "hal":Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;
+-    goto :goto_0
++    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;->runTspCmdNoRead(ILjava/lang/String;)I
+ 
+-    .line 554
+-    .restart local v1    # "hal":Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;
+-    :catchall_0
+-    move-exception v2
+-
+-    :try_start_3
+-    monitor-exit v1
+-    :try_end_3
+-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+-
+-    .end local v0    # "ret":I
+-    .end local p0    # "this":Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;
+-    .end local p1    # "devid":I
+-    .end local p2    # "enable":I
+-    .end local p3    # "isBefore":Z
+-    :try_start_4
+-    throw v2
+-    :try_end_4
+-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+-
+-    .line 556
+-    .end local v1    # "hal":Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;
+-    .restart local v0    # "ret":I
+-    .restart local p0    # "this":Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;
+-    .restart local p1    # "devid":I
+-    .restart local p2    # "enable":I
+-    .restart local p3    # "isBefore":Z
+-    :catch_0
+-    move-exception v1
+-
+-    .line 557
+-    .local v1, "e":Ljava/lang/Exception;
+-    iget-object v2, p0, Lcom/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2;->TAG:Ljava/lang/String;
++    move-result v0
+ 
+-    const-string v3, "setTspEnable"
++    return v0
+ 
+-    invoke-static {v2, v3, v1}, Lcom/samsung/android/hardware/secinputdev/utils/Utilities;->loggingException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Exception;)V
++    :cond_ret
++    const/4 v0, 0x0
+ 
+-    .line 560
+-    .end local v1    # "e":Ljava/lang/Exception;
+-    :goto_0
+     return v0
+ .end method
+ 

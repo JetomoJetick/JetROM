@@ -122,7 +122,7 @@
 
     const-string v11, "drawable"
 
-    const/4 v5, 0x1
+    const/4 v5, 0x0
 
     :goto_0
     const-string v11, "drawable"

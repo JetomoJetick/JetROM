@@ -1,0 +1,4 @@
+id=resolution
+name=Legacy Multi-Resolution support for beyond1lte
+author=jetomo
+description=Uses IWindowManager.setForcedDisplaySize for HD+/FHD+/WQHD+ switching on Exynos 9820.

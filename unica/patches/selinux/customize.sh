@@ -5,6 +5,12 @@
 # - DO NOT add any parenthesis or statements (eg. "fabriccrypto" and NOT "expanttypeattribute ... (fabriccrypto)")
 # - DO NOT add unnecessary types or remove the existing ones unless they aren't necessary anymore for all devices
 
+# One UI 8.5 additions
+ENTRIES+="
+perf_prop
+qb_id_prop
+"
+
 # One UI 8.0 additions
 ENTRIES+="
 heatmap_default
@@ -85,16 +91,47 @@ for e in $ENTRIES; do
 done
 
 for e in $DUPLICATES; do
-    if grep -q "^$e.*" "$WORK_DIR/$(GET_SYSTEM_EXT)/etc/selinux/system_ext_property_contexts"; then
-        # the problematic entry is currently present in system_ext, check if we need to remove it
-        if grep -q "^$e.*" "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"; then
+    e_escaped="${e//./\\.}"
+    if grep -q -E "^${e_escaped}[[:space:]]" \
+        "$WORK_DIR/system/system/etc/selinux/plat_property_contexts" \
+        "$WORK_DIR/$(GET_SYSTEM_EXT)/etc/selinux/system_ext_property_contexts" \
+        "$WORK_DIR/product/etc/selinux/product_property_contexts" 2>/dev/null; then
+        # the problematic entry is found in target vendor
+        if grep -q -E "^${e_escaped}[[:space:]]" "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"; then
             PATCHED=true
-            # the problematic entry is found in target vendor
             LOG "- \"$e\" SELinux duplicate entry found. Removing"
-            sed -i "s/^$e/#SEC_DUPLICATE: $e/g" "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"
+            sed -i -E "s|^(${e_escaped}[[:space:]].*)|#SEC_DUPLICATE: \1|" "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"
         fi
     fi
 done
+
+# Удаление внутренних дубликатов свойств в plat_property_contexts (One UI 8.5)
+PLAT_PROP_CTX="$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
+if [ -f "$PLAT_PROP_CTX" ]; then
+    if awk '!/^[[:space:]]*#/ && NF >= 2 { key = $1 ":" ($3 == "exact" ? "exact" : "prefix"); if (seen[key]++) exit 1 }' "$PLAT_PROP_CTX"; then
+        :
+    else
+        PATCHED=true
+        LOG "- Removing duplicate entries in plat_property_contexts"
+        awk '!/^[[:space:]]*#/ && NF >= 2 { key = $1 ":" ($3 == "exact" ? "exact" : "prefix"); if (seen[key]++) { print "#SEC_DUPLICATE: " $0; next } } { print }' "$PLAT_PROP_CTX" > "${PLAT_PROP_CTX}.tmp" && mv "${PLAT_PROP_CTX}.tmp" "$PLAT_PROP_CTX"
+    fi
+fi
+
+# [
+# Фикс для SELinux expandtypeattribute (Android 16 на старом вендоре)
+# Убираем ссылки на типы _31_0, которых нет в новой политике
+SYS_EXT_DIR="$WORK_DIR/$(GET_SYSTEM_EXT)/etc/selinux/mapping"
+CIL_FILE="$SYS_EXT_DIR/${CIL_NAME}.cil"
+
+if [ -f "$CIL_FILE" ]; then
+    if grep -q "expandtypeattribute" "$CIL_FILE"; then
+        LOG "- Patching SELinux mapping file to remove unsupported _31_0 attributes"
+        # Комментируем все строки expandtypeattribute с суффиксом _31_0
+        sed -i 's/^(expandtypeattribute (.*_31_0) true)/; &/' "$CIL_FILE"
+        PATCHED=true
+    fi
+fi
+# ]
 
 if ! $PATCHED; then
     LOG "\033[0;33m! Nothing to do\033[0m"
@@ -102,3 +139,4 @@ fi
 
 unset ENTRIES DUPLICATES CIL_NAME PATCHED VENDOR_API_LIST
 unset -f GET_SYSTEM_EXT
+

@@ -1,0 +1,4 @@
+id=bpf
+name=Disable eBPF reboot_on_failure
+author=Jetomo
+description=Patches com.google.android.tethering APEX to bypass netbpfload on legacy kernels (4.14)

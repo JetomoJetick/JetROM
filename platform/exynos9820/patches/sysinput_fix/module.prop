@@ -1,0 +1,4 @@
+id=sysinput_fix
+name=Sysinput V1_2 LPM toggle fix
+author=jetomo
+description=Maps setTspEnable to set_lowpower_mode sysfs command for sysinput@1.2-service on Exynos 9820.

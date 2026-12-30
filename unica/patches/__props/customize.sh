@@ -50,3 +50,4 @@ SET_PROP "system" "ro.unica.fingerprint" "$FINGERPRINT"
 EVAL "echo \"ro.unica.fingerprint u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
 
 unset FINGERPRINT
+SET_PROP "system" "persist.sys.disable_rescue" "true"
