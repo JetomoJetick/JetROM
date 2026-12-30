@@ -35,7 +35,7 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 # Features
 ### Core features:
 - Based on the latest stable Galaxy S24+ firmware
-- EROFS powered
+- EROFS powered (in future)
 - Galaxy S26 wallpapers/sounds included
 - Galaxy AI support
   - Audio eraser
@@ -53,7 +53,7 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 - Native/live blur support
 - AOD clock transition support
 - Adaptive color tone support
-- Adaptive refresh rate support(HFR WIP)
+- Adaptive refresh rate support (HFR WIP — not supported on Galaxy S10 hardware)
 - Extra brightness support
 - Picture remaster support
 - Object, shadow and reflection eraser support
@@ -69,6 +69,7 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 - [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
 - [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) integrated
 - Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)
+- FullAOD switch (in future, faster AOD burning)
 
 \* DeX via HDMI not available for devices without USB-C DP support
 
@@ -160,4 +161,4 @@ A special thanks goes to the following for their invaluable contributions in no 
 - [Old Sixteen branch](https://github.com/ArtisanROM-archive/ArtisanROM_old)
 
 > [!NOTE]
-> Project JetROM was made with using AI!
+> Project JetROM was made with the help of AI!!
