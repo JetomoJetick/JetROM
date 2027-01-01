@@ -69,13 +69,14 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 - [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
 - [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) integrated
 - Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)
-- FullAOD switch (in future, faster AOD burning)
 
 \* DeX via HDMI not available for devices without USB-C DP support
 
 ### JetROM-exclusive features:
-- Integrated OTA updates app (in future)
+- Integrated OTA updates app (beta)
 - Completely upstreamed kernels*
+- FullAOD switch (faster AOD burning)
+- Undervoltage settings
 
 \* Exynos9820
 
