@@ -1,8 +1,8 @@
 SKIPUNZIP=1
 
-SET_PROP "system" "ro.artisanrom.version" "$ROM_VERSION"
-SET_PROP "system" "ro.artisanrom.target" "$TARGET_CODENAME"
-SET_PROP "system" "ro.artisanrom.official" "$ROM_IS_OFFICIAL"
+SET_PROP "system" "ro.jetrom.version" "$ROM_VERSION"
+SET_PROP "system" "ro.jetrom.target" "$TARGET_CODENAME"
+SET_PROP "system" "ro.jetrom.official" "$ROM_IS_OFFICIAL"
 
 if ! $ROM_IS_OFFICIAL; then
     LOG "\033[0;33m! Build is not official. Skipping\033[0m"
@@ -15,7 +15,7 @@ DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
-EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/artisanrom_ota.x509.pem\""
+EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/jetrom.x509.pem\""
 
 # On Android 16/One UI 8.5+ bases the PackageManager only registers preloaded apps
 # that are listed in /system/system/etc/sysconfig/allowed-system-preload-apps.xml.

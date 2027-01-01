@@ -1,0 +1,4 @@
+id=motion_cues
+name=Motion Cues Phenotype override
+author=jetomo
+description=Automatically enables Motionsicknessassist__enabled in Google Play Services Phenotype database.

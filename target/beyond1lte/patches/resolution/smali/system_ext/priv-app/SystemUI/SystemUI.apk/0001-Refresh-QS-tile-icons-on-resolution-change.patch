@@ -1,0 +1,33 @@
+--- a/smali_classes3/com/android/systemui/qs/tileimpl/QSIconViewImpl.smali
++++ b/smali_classes3/com/android/systemui/qs/tileimpl/QSIconViewImpl.smali
+@@ -267,10 +267,29 @@
+ .end method
+ 
+ .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
+-    .locals 1
++    .locals 3
+ 
+     invoke-super {p0, p1}, Landroid/view/ViewGroup;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+ 
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Lcom/android/systemui/qs/tileimpl/QSIconViewImpl;->mLastIcon:Lcom/android/systemui/plugins/qs/QSTile$Icon;
++
++    iget-object v1, p0, Lcom/android/systemui/qs/tileimpl/QSIconViewImpl;->mIcon:Landroid/view/View;
++
++    instance-of v2, v1, Landroid/widget/ImageView;
++
++    if-eqz v2, :cond_qs_icon_reset
++
++    check-cast v1, Landroid/widget/ImageView;
++
++    const v2, 0x7e0a0a59
++
++    invoke-virtual {v1, v2, v0}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
++
++    :cond_qs_icon_reset
++    invoke-virtual {p0}, Landroid/view/ViewGroup;->requestLayout()V
++
+     iget-object p1, p0, Lcom/android/systemui/qs/tileimpl/QSIconViewImpl;->mSecQSIconViewImpl:Lcom/android/systemui/qs/tileimpl/SecQSIconViewImpl;
+ 
+     if-eqz p1, :cond_0

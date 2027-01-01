@@ -1,0 +1,4 @@
+id=cutout_padding
+name=Right punch-hole status bar padding
+author=Jetomo Jetick
+description=Calculate right status bar padding from right camera cutout bounds in SystemUI

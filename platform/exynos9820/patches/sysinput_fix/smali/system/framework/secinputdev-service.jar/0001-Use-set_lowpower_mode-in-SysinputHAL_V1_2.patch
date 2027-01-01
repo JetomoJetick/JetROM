@@ -1,35 +1,5 @@
---- a/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali	2026-12-30 20:08:27.790285954 +0500
-+++ b/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali	2026-12-30 20:08:27.790407539 +0500
-@@ -3274,6 +3274,29 @@
- 
-     move v0, v2
- 
-+    const-string v3, "fod_enable,1"
-+
-+    invoke-virtual {p2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-+
-+    move-result v3
-+
-+    if-nez v3, :cond_force_lpm0
-+
-+    const-string v3, "set_aod_rect,0,0,0,0"
-+
-+    invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v3
-+
-+    if-eqz v3, :cond_skip_lpm0
-+
-+    :cond_force_lpm0
-+    const-string v3, "set_lowpower_mode,0"
-+
-+    invoke-interface {v1, p1, v3}, Lvendor/samsung/hardware/sysinput/V1_2/ISehSysInputDev;->runTspCmdNoRead(ILjava/lang/String;)I
-+
-+    :cond_skip_lpm0
-+
-     monitor-exit v1
-     :try_end_1
-     .catchall {:try_start_1 .. :try_end_1} :catchall_0
+--- a/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali
++++ b/smali/com/samsung/android/hardware/secinputdev/hal/SysinputHAL_V1_2.smali
 @@ -3645,123 +3668,57 @@
  .end method
  

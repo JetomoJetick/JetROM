@@ -1,0 +1,4 @@
+id=photoeditor_ai
+name=PhotoEditor AI Upscaler Fix
+author=jetomo
+description=Use Canvas bilinear upscale instead of broken SNAP MIDAS 3X upscaler on Exynos 9820

@@ -56,6 +56,7 @@ ADD_TO_WORK_DIR "p3sxxx" "vendor" "bin/hw/vendor.samsung.hardware.biometrics.fac
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "etc/init/vendor.samsung.hardware.biometrics.face@3.0-service.rc"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/vendor.samsung.hardware.biometrics.face@2.0.so" 0 0 644 "u:object_r:vendor_file:s0"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/vendor.samsung.hardware.biometrics.face@3.0.so" 0 0 644 "u:object_r:vendor_file:s0"
+cp -f "$FW_DIR/${SOURCE_FIRMWARE//\//_}/system/system/lib64/android.hardware.biometrics.face@1.0.so" "$WORK_DIR/vendor/lib64/android.hardware.biometrics.face@1.0.so" && SET_METADATA "vendor" "lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:vendor_file:s0"
 
 if [ -f "$WORK_DIR/vendor/etc/vintf/manifest.xml" ]; then
     sed -i '/<name>vendor.samsung.hardware.biometrics.face<\/name>/,/<\/hal>/ { s#<version>2.0</version>#<version>3.0</version>#; s#@2.0::ISehBiometricsFace/default#@3.0::ISehBiometricsFace/default#; }' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
@@ -90,3 +91,9 @@ tree.write(path, encoding="utf-8", xml_declaration=True)
 '
 fi
 DELETE_FROM_WORK_DIR "vendor" "etc/vintf/manifest/android.hardware.wifi.supplicant.xml"
+
+LOG_STEP_IN "- Fixing Samsung Bluetooth Audio AIDL SELinux context"
+if [ -f "$WORK_DIR/system/system/etc/selinux/plat_service_contexts" ] && ! grep -q "ISehBluetoothAudioProviderFactory" "$WORK_DIR/system/system/etc/selinux/plat_service_contexts"; then
+    echo "vendor.samsung.hardware.bluetooth.audio.ISehBluetoothAudioProviderFactory/default u:object_r:hal_audio_service:s0" >> "$WORK_DIR/system/system/etc/selinux/plat_service_contexts"
+fi
+LOG_STEP_OUT

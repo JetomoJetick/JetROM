@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="@string/unica_extra_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_extra_settings"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+  xmlns:android="http://android.com" xmlns:settings="http://android.com">
     <SecSwitchPreference android:title="@string/unica_allow_downgrade_title" android:key="unica_allow_downgrade" settings:controller="io.mesalabs.unica.settings.pm.AppDowngradePreferenceController" />
     <SecSwitchPreference android:title="@string/unica_allow_sdkbypass_title" android:key="unica_allow_sdkbypass" settings:controller="io.mesalabs.unica.settings.pm.AppTargetSDKBypassPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />
@@ -10,4 +10,13 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecDropDownPreference android:title="@string/unica_bixby_action_title" android:key="unica_bixby_action" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.BixbyActionPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_full_aod_title" android:summary="@string/unica_full_aod_summary" android:key="unica_full_aod" settings:controller="io.mesalabs.unica.settings.extra.FullAodPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecDropDownPreference android:title="@string/unica_uv_preset_title" android:key="unica_uv_preset" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.UndervoltPresetPreferenceController" />
+    <SecDropDownPreference android:title="@string/unica_uv_big_title" android:key="unica_uv_big" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.UndervoltDomainPreferenceController" />
+    <SecDropDownPreference android:title="@string/unica_uv_mid_title" android:key="unica_uv_mid" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.UndervoltDomainPreferenceController" />
+    <SecDropDownPreference android:title="@string/unica_uv_lit_title" android:key="unica_uv_lit" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.UndervoltDomainPreferenceController" />
+    <SecDropDownPreference android:title="@string/unica_uv_g3d_title" android:key="unica_uv_g3d" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.UndervoltDomainPreferenceController" />
 </PreferenceScreen>

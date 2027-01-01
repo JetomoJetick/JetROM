@@ -1,0 +1,4 @@
+id=full_aod
+name=Dynamic Full AOD toggle support
+author=jetomo
+description=Allows enabling/disabling Full AOD (lockscreen wallpaper on AOD) via persist.sys.jetrom.full_aod.

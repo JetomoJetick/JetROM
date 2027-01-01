@@ -7,4 +7,5 @@
     <bool name="config_showNavigationBar">true</bool>
     <bool name="config_supportAudioSourceUnprocessed">false</bool>
     <bool name="config_systemCaptionsServiceCallsEnabled">true</bool>
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

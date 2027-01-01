@@ -1,0 +1,38 @@
+--- a/smali/com/samsung/android/hardware/secinputdev/SemInputDeviceManagerService.smali
++++ b/smali/com/samsung/android/hardware/secinputdev/SemInputDeviceManagerService.smali
+@@ -1913,6 +1913,35 @@
+ 
+     if-ne p2, v0, :cond_2
+ 
++    invoke-static {v1}, Lcom/samsung/android/hardware/secinputdev/utils/Utilities;->isDevidTsp(I)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_allow_foff
++
++    iget-object v0, p0, Lcom/samsung/android/hardware/secinputdev/SemInputDeviceManagerService;->context:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string/jumbo v3, "double_tab_to_wake_up"
++
++    const/4 v4, 0x0
++
++    const/4 v5, -0x2
++
++    invoke-static {v0, v3, v4, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++
++    move-result v0
++
++    const/4 v3, 0x1
++
++    if-ne v0, v3, :cond_allow_foff
++
++    return v4
++
++    :cond_allow_foff
+     goto :goto_1
+ 
+     :cond_2

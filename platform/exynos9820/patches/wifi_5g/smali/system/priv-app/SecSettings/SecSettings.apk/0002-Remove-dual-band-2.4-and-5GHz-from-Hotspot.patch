@@ -1,0 +1,28 @@
+--- a/smali_classes2/com/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils.smali
++++ b/smali_classes2/com/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils.smali
+@@ -442,25 +442,7 @@
+ 
+     move-result-object v1
+ 
+-    invoke-virtual {v1}, Lcom/samsung/android/wifi/SemWifiManager;->supportWifiAp5GBasedOnCountry()Z
+-
+-    move-result v1
+-
+     const/4 v2, 0x1
+-
+-    if-eqz v1, :cond_0
+-
+-    new-instance v1, Lcom/samsung/android/settings/wifi/mobileap/datamodels/WifiApBandConfig;
+-
+-    sget-object v3, Lcom/samsung/android/settings/wifi/mobileap/utils/WifiApSoftApUtils;->BAND_2GHZ_AND_5GHZ_ARRAY:[I
+-
+-    invoke-direct {v1, p0, v3, v2}, Lcom/samsung/android/settings/wifi/mobileap/datamodels/WifiApBandConfig;-><init>(Landroid/content/Context;[II)V
+-
+-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    const/4 v2, 0x2
+-
+-    :cond_0
+     const-string v1, "sem_wifi"
+ 
+     invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;

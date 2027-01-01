@@ -51,8 +51,15 @@ system/etc/permissions/privapp-permissions-com.samsung.android.app.esimkeystring
 system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
+system/priv-app/EsimClient
 system/priv-app/EsimKeyString
+system/priv-app/EuiccGoogle
 system/priv-app/EuiccService
+system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.esimclient.xml
+system/etc/permissions/privapp-permissions-com.samsung.euicc.mep.xml
+system/etc/autoinstalls/autoinstalls-com.google.android.euicc.xml
+system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
+system/etc/permissions/privapp-permissions-google-euicc.xml
 "
 
 # SmartFPSAdjuster
@@ -111,19 +118,7 @@ SYSTEM_DEBLOAT+="
 system/app/PlayAutoInstallConfig
 "
 
-# HwModuleTest
-SYSTEM_DEBLOAT+="
-system/app/Cameralyzer
-system/app/FactoryAirCommandManager
-system/app/FactoryCameraFB
-system/app/HMT
-system/app/WlanTest
-system/etc/default-permissions/default-permissions-com.sec.factory.cameralyzer.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory.xml
-system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml
-system/priv-app/FacAtFunction
-system/priv-app/FactoryTestProvider
-"
+# HwModuleTest kept for *#0*# diagnostics
 
 # Language packs
 SYSTEM_DEBLOAT+="$(find "$WORK_DIR/system" -type d -name "*TTSVoice*" | sed "s|$WORK_DIR/system/||g")"

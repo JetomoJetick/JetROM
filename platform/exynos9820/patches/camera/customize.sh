@@ -114,6 +114,11 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/SamsungCamera.apk.p
 DELETE_FROM_WORK_DIR "system" "system/app/FilterProvider/oat"
 LOG_STEP_OUT
 
+LOG_STEP_IN "- Replacing portrait_data with Exynos 9820 stock models"
+DELETE_FROM_WORK_DIR "system" "system/cameradata/portrait_data"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/cameradata/portrait_data"
+LOG_STEP_OUT
+
 LOG_STEP_IN "- Fixing AI Photo Editor"
 cp -a --preserve=all \
     "$WORK_DIR/system/system/cameradata/portrait_data/single_bokeh_feature.json" \
@@ -144,6 +149,21 @@ wait $(jobs -p) || exit 1
 
 LOG "- Decompiling SamsungCamera" # To fool build system into recompiling + signing it at the end
 DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+if ! grep -q "com.samsung.keyguard.shortcut.icon" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/AndroidManifest.xml"; then
+    sed -i 's/android:name="com.sec.android.app.camera.Camera"[^>]*>/&\n            <meta-data android:name="com.samsung.keyguard.shortcut.icon" android:resource="@drawable\/sep_monochrome_icon" \/>/' "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/AndroidManifest.xml"
+fi
+rm -f "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/drawable/sep_monochrome_icon.xml"
+cp -rf "$MODPATH/res_locales/"* "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/" 2>/dev/null || true
+sed -i 's/android:extractNativeLibs="false"/android:extractNativeLibs="true"/g' "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/AndroidManifest.xml"
+python3 -c '
+import glob
+for f in glob.glob("'"$APKTOOL_DIR"'/system/priv-app/SamsungCamera/SamsungCamera.apk/smali*/com/samsung/android/camera/core2/util/ImageUtils.smali"):
+    txt = open(f).read()
+    t = "    sput-object v0, Lcom/samsung/android/camera/core2/util/ImageUtils;->LIBRARY_LOADER:Lcom/samsung/android/camera/core2/util/DynamicLibraryLoader;"
+    if t in txt and "watermark_fix" not in txt:
+        open(f, "w").write(txt.replace(t, t + "\n\n    const-string v1, \"watermark_fix\"\n\n    invoke-static {v1}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V", 1))
+'
+cp -rf "$MODPATH/res_locales/"* "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/" 2>/dev/null || true
 
 if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
    LOG "- Adding stock cutout assets"
@@ -157,4 +177,27 @@ if [[ "$TARGET_CODENAME" == "beyondx" ]]; then
    cp -a "$MODPATH/assets/face_unlocking_cutout_ic_bx.json" "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk/res/raw/face_unlocking_cutout_ic_b0.json"
 fi
 
+LOG_STEP_OUT
+
+LOG_STEP_IN "- Extracting SamsungCamera native libraries"
+mkdir -p "$WORK_DIR/system/system/priv-app/SamsungCamera/lib/arm64"
+unzip -j -o "$MODPATH/system/priv-app/SamsungCamera/SamsungCamera.apk" "lib/arm64-v8a/*.so" \
+    -d "$WORK_DIR/system/system/priv-app/SamsungCamera/lib/arm64" >/dev/null
+SET_METADATA "system" "system/priv-app/SamsungCamera/lib" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/priv-app/SamsungCamera/lib/arm64" 0 0 755 "u:object_r:system_file:s0"
+for so_file in "$WORK_DIR/system/system/priv-app/SamsungCamera/lib/arm64/"*.so; do
+    [ -f "$so_file" ] && SET_METADATA "system" "system/priv-app/SamsungCamera/lib/arm64/$(basename "$so_file")" 0 0 644 "u:object_r:system_lib_file:s0"
+done
+LOG_STEP_OUT
+
+
+LOG_STEP_IN "- Patching libsnap_aidl.snap.samsung.so to avoid ISehSnap wait deadlock"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libsnap_aidl.snap.samsung.so" \
+    "08034039090b40f91f0100722003899a8b0e0094" \
+    "08034039090b40f91f0100722003899a830e0094"
+LOG_STEP_OUT
+
+LOG_STEP_IN "- Installing libwatermark_fix.so for SamsungCamera"
+cp -f "$MODPATH/libs/libwatermark_fix.so" "$WORK_DIR/system/system/priv-app/SamsungCamera/lib/arm64/libwatermark_fix.so"
+SET_METADATA "system" "system/priv-app/SamsungCamera/lib/arm64/libwatermark_fix.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT

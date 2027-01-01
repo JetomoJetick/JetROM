@@ -1,0 +1,17 @@
+on property:sys.boot_completed=1
+    write /sys/power/percent_margin/big_margin_percent ${persist.sys.unica.uv.big:-0}
+    write /sys/power/percent_margin/mid_margin_percent ${persist.sys.unica.uv.mid:-0}
+    write /sys/power/percent_margin/lit_margin_percent ${persist.sys.unica.uv.lit:-0}
+    write /sys/power/percent_margin/g3d_margin_percent ${persist.sys.unica.uv.g3d:-0}
+
+on property:persist.sys.unica.uv.big=*
+    write /sys/power/percent_margin/big_margin_percent ${persist.sys.unica.uv.big}
+
+on property:persist.sys.unica.uv.mid=*
+    write /sys/power/percent_margin/mid_margin_percent ${persist.sys.unica.uv.mid}
+
+on property:persist.sys.unica.uv.lit=*
+    write /sys/power/percent_margin/lit_margin_percent ${persist.sys.unica.uv.lit}
+
+on property:persist.sys.unica.uv.g3d=*
+    write /sys/power/percent_margin/g3d_margin_percent ${persist.sys.unica.uv.g3d}

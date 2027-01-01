@@ -1,9 +1,15 @@
-# KernelSU Next
-KERNELSU_MANAGER_APK="https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk"
-# https://github.com/tiann/KernelSU/issues/886
+# KernelSU Next (latest official release matching legacy kernel UAPI)
+REPO_PATH="KernelSU-Next/KernelSU-Next"
+FALLBACK_URL="https://github.com"
 APK_PATH="system/preload/KernelSU-Next/com.rifsxd.ksunext-mesa==/base.apk"
 
-LOG "- Adding KernelSU-Next.apk to preload apps"
+KERNELSU_MANAGER_APK=""
+if command -v gh >/dev/null 2>&1; then
+    KERNELSU_MANAGER_APK="$(gh api "repos/${REPO_PATH}/releases/latest" --jq '.assets[] | select(.name | endswith("-release.apk")) | .browser_download_url' 2>/dev/null | grep -v "spoofed" | head -n 1)"
+fi
+[ -z "$KERNELSU_MANAGER_APK" ] && KERNELSU_MANAGER_APK="$FALLBACK_URL"
+
+LOG "- Adding KernelSU-Next.apk ($KERNELSU_MANAGER_APK) to preload apps"
 mkdir -p "$WORK_DIR/system/$(dirname "$APK_PATH")"
 DOWNLOAD_FILE "$KERNELSU_MANAGER_APK" "$WORK_DIR/system/$APK_PATH"
 

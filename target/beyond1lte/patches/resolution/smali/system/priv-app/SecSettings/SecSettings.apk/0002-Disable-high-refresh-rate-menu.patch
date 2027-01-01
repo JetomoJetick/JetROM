@@ -1,0 +1,13 @@
+--- a/smali_classes5/com/samsung/android/settings/display/SecDisplayUtils.smali
++++ b/smali_classes5/com/samsung/android/settings/display/SecDisplayUtils.smali
+@@ -1953,6 +1953,10 @@
+ .method public static getHighRefreshRateSeamlessType(I)I
+     .locals 1
+ 
++    const/4 v0, 0x0
++
++    return v0
++
+     const/4 v0, 0x1
+ 
+     if-eq p0, v0, :cond_1

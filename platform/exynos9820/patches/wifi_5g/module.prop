@@ -1,0 +1,4 @@
+id=wifi_5g
+name=Enable 5GHz Mobile Hotspot
+author=jetomo
+description=Bypass 2G-only country restriction for 5GHz Mobile Hotspot (RU/KZ/etc.)

@@ -12,3 +12,5 @@ security/artisanrom_platform.pk8
 !.gitattributes
 !.gitignore
 !.gitmodules
+security/jetrom.pk8
+security/jetrom_platform.pk8

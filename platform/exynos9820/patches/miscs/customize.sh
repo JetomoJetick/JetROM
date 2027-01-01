@@ -214,3 +214,10 @@ for bpf_prog in \
         fi
     fi
 done
+
+# Fix FORTIFY fread buffer overflow (512 -> 254 bytes) in ACodec::reconfigEncoder4OtherApps
+LOG_STEP_IN "- Patching libstagefright.so FORTIFY fread check"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "e04300912100805202408052e30314aae41f8052" \
+    "e043009121008052c21f8052e30314aae41f8052"
+LOG_STEP_OUT

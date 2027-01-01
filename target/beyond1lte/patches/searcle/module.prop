@@ -1,0 +1,4 @@
+id=searcle
+name=Enable stock Samsung Searcle (Circle to Search)
+author=jetomo
+description=Sets ro.com.google.cdb.spa1=bsxasm1 so SystemUI uses stock Samsung SearcleManager / OmniAPI.

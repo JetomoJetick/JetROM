@@ -1,0 +1,67 @@
+--- a/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout.smali
+@@ -53,7 +53,7 @@
+ 
+     move-result v0
+ 
+-    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;->getDefaultSidePadding()I
++    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;->calculateRightPadding()I
+ 
+     move-result v1
+ 
+@@ -81,7 +81,7 @@
+ 
+     move-result v0
+ 
+-    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;->getDefaultSidePadding()I
++    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;->calculateRightPadding()I
+ 
+     move-result v1
+ 
+@@ -93,8 +93,45 @@
+ .end method
+ 
+ .method public final calculateRightPadding()I
+-    .locals 0
++    .locals 4
++
++    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;->inputProperties:Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;
++
++    iget v1, v0, Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;->rotation:I
++
++    if-nez v1, :cond_default
++
++    iget-object v1, v0, Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;->displayCutout:Landroid/view/DisplayCutout;
++
++    if-eqz v1, :cond_default
++
++    invoke-virtual {v1}, Landroid/view/DisplayCutout;->getBoundingRectTop()Landroid/graphics/Rect;
++
++    move-result-object v1
++
++    iget v1, v1, Landroid/graphics/Rect;->left:I
++
++    iget v0, v0, Lcom/android/systemui/statusbar/phone/IndicatorGardenInputProperties;->statusBarWidth:I
++
++    if-lez v1, :cond_default
++
++    div-int/lit8 v2, v0, 0x2
++
++    if-le v1, v2, :cond_default
++
++    sub-int/2addr v0, v1
++
++    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;->getDefaultSidePadding()I
++
++    move-result p0
++
++    div-int/lit8 p0, p0, 0x4
++
++    add-int/2addr v0, p0
++
++    return v0
+ 
++    :cond_default
+     invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;->getDefaultSidePadding()I
+ 
+     move-result p0

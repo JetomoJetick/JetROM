@@ -40,8 +40,10 @@ while IFS= read -r f; do
         if [[ "$TARGET_CODENAME" == "beyond1lte" ]]; then
             LOG "- Setting status_bar_padding_end for right punch-hole cutout"
             OVERLAY_RES="$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res"
-            mkdir -p "$OVERLAY_RES/values" "$OVERLAY_RES/values-land"
-            printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <dimen name=\"status_bar_icons_padding_end\">63.5dp</dimen>\n    <dimen name=\"status_bar_padding_end\">63.5dp</dimen>\n    <dimen name=\"status_bar_padding_start\">18.0dp</dimen>\n    <dimen name=\"privacy_dot_margin_start\">1.5dp</dimen>\n</resources>\n" > "$OVERLAY_RES/values/dimens.xml"
+            mkdir -p "$OVERLAY_RES/values" "$OVERLAY_RES/values-sw360dp" "$OVERLAY_RES/values-sw411dp" "$OVERLAY_RES/values-land"
+            for q in values values-sw360dp values-sw411dp; do
+                printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <dimen name=\"status_bar_icons_padding_end\">66.0dp</dimen>\n    <dimen name=\"status_bar_padding_end\">66.0dp</dimen>\n    <dimen name=\"status_bar_padding_start\">18.0dp</dimen>\n    <dimen name=\"privacy_dot_margin_start\">1.5dp</dimen>\n</resources>\n" > "$OVERLAY_RES/$q/dimens.xml"
+            done
             printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <dimen name=\"status_bar_icons_padding_end\">14.0dp</dimen>\n    <dimen name=\"status_bar_padding_end\">14.0dp</dimen>\n    <dimen name=\"status_bar_padding_start\">18.0dp</dimen>\n    <dimen name=\"privacy_dot_margin_start\">4.0dp</dimen>\n</resources>\n" > "$OVERLAY_RES/values-land/dimens.xml"
         fi
         EVAL "rm -f \"$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/public.xml\""
