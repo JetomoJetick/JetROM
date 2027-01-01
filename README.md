@@ -1,5 +1,5 @@
 > [!NOTE]
-> **Project Status:** JetROM *Aether* is currently in active testing. Development is temporarily slowed down due to limited free time, but work on the port is ongoing and updates will follow soon. I have one working version on my phone.
+> **Project Status:** JetROM *Aether* is currently in active testing. Development is temporarily slowed down due to limited free time, but work on the port is ongoing and updates will follow soon. I have one working version on my phone and currently fixing main bugs to make it usable
 
 <h1 align="center">
   <img loading="lazy" src="readme-res/bannerjetrom.png"/>
@@ -35,7 +35,7 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 # Features
 ### Core features:
 - Based on the latest stable Galaxy S24+ firmware
-- EROFS powered
+- EROFS powered (in future)
 - Galaxy S26 wallpapers/sounds included
 - Galaxy AI support
   - Audio eraser
@@ -53,7 +53,7 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 - Native/live blur support
 - AOD clock transition support
 - Adaptive color tone support
-- Adaptive refresh rate support(HFR WIP)
+- Adaptive refresh rate support (HFR WIP — not supported on Galaxy S10 hardware)
 - Extra brightness support
 - Picture remaster support
 - Object, shadow and reflection eraser support
@@ -73,8 +73,10 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 \* DeX via HDMI not available for devices without USB-C DP support
 
 ### JetROM-exclusive features:
-- Integrated OTA updates app (in future)
+- Integrated OTA updates app (beta)
 - Completely upstreamed kernels*
+- FullAOD switch (faster AOD burning)
+- Undervoltage settings
 
 \* Exynos9820
 
@@ -159,3 +161,5 @@ A special thanks goes to the following for their invaluable contributions in no 
 - [ArtisanROM Archive Org](https://github.com/ArtisanROM-archive)
 - [Old Sixteen branch](https://github.com/ArtisanROM-archive/ArtisanROM_old)
 
+> [!NOTE]
+> Project JetROM was made with the help of AI!!
