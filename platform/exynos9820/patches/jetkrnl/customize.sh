@@ -5,11 +5,11 @@ JETKRNL_BRANCH="bpf-backport"
 BUILD_KERNEL()
 {
     local PARENT=$(pwd)
-    cd $KERNEL_TMP_DIR
+    cd "$KERNEL_TMP_DIR"
 
     EVAL "./build.sh -m ${TARGET_CODENAME} -k y -r n"
 
-    cd $PARENT
+    cd "$PARENT"
 }
 
 SAFE_PULL_CHANGES()
@@ -17,26 +17,20 @@ SAFE_PULL_CHANGES()
     set -eo pipefail
 
     local PARENT=$(pwd)
-
     cd "$KERNEL_TMP_DIR"
 
-    EVAL "git fetch origin"
+    EVAL "git fetch origin $JETKRNL_BRANCH"
 
     LOCAL=$(git rev-parse @)
     REMOTE=$(git rev-parse origin/$JETKRNL_BRANCH)
-    BASE=$(git merge-base @ origin/$JETKRNL_BRANCH)
 
-    # Now we have three cases that we need to take care of.
     if [[ "$LOCAL" == "$REMOTE" ]]; then
         LOG "- Local branch is up-to-date with remote."
-    elif [[ "$LOCAL" == "$BASE" ]]; then
-        LOG "- Fast-forward possible. Pulling."
-        EVAL "git pull --ff-only"
-    elif [[ "$REMOTE" == "$BASE" ]]; then
-        LOGW "- Local branch is ahead of remote. Not doing anything."
     else
-        cd "$PARENT"
-        ABORT "Remote history has diverged (possible force-push)."
+        LOG "- Updating local kernel repo to origin/$JETKRNL_BRANCH."
+        EVAL "git reset --hard origin/$JETKRNL_BRANCH"
+        EVAL "git submodule sync --recursive"
+        EVAL "git submodule update --init --recursive"
     fi
 
     cd "$PARENT"
@@ -48,10 +42,8 @@ REPLACE_KERNEL_BINARIES()
     [[ ! -d "$KERNEL_TMP_DIR" ]] && mkdir -p "$KERNEL_TMP_DIR"
 
     if [[ -d "$KERNEL_TMP_DIR/.git" ]]; then
-        LOG "- Existing git repo found, trying to pull latest changes"
-        if ! SAFE_PULL_CHANGES; then
-            ABORT "Could not pull latest Kernel changes. If you hold local changes, please rebase to the new base. If not, cleaning the kernel_tmp_dir should suffice."
-        fi
+        LOG "- Existing git repo found, syncing latest changes"
+        SAFE_PULL_CHANGES
     else
         LOG "- Cloning JetKernel"
         EVAL "git clone --branch $JETKRNL_BRANCH --single-branch --recurse-submodules \"$JETKRNL_REPO\" \"$KERNEL_TMP_DIR\""

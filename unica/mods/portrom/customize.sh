@@ -2,7 +2,7 @@ SKIPUNZIP=1
 
 LOG "- Merging PortROM system audio into /system/media/audio (skipping duplicate titles)"
 DST_DIR="$WORK_DIR/system/system/media/audio"
-SRC_DIR="$MODPATH/system/media/audio"
+AUDIO_SRC_DIR="$MODPATH/system/media/audio"
 mkdir -p "$DST_DIR"
 
 get_title() {
@@ -15,8 +15,8 @@ find "$WORK_DIR/system/system/media/audio" "$WORK_DIR/product/media/audio" -type
     [ -n "$t" ] && echo "$t"
 done | sort -u > "$EXISTING_TITLES"
 
-find "$SRC_DIR" -type f | while read -r src_file; do
-    rel_path="${src_file#$SRC_DIR/}"
+find "$AUDIO_SRC_DIR" -type f | while read -r src_file; do
+    rel_path="${src_file#$AUDIO_SRC_DIR/}"
     dst_file="$DST_DIR/$rel_path"
     
     [ -e "$dst_file" ] && continue
