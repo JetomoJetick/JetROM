@@ -1,11 +1,13 @@
 # JetROM changelog
 
 # 4.0.2
-- Added Galaxy S10 (Exynos 9820)
-- Compiled NPU
-- Add FullAOD setting
-- Add Undervolt settings
-- OTA for JetROM (beta)
+- Added Galaxy S10 (`beyond1lte` / Exynos 9820) support
+- Added ported NPU runtime & compiler support for Exynos 9820 (WIP)
+- Added FullAOD toggle in Settings
+- Added CPU/GPU Undervolt settings
+- Added JetROM OTA Updater support (beta)
+- Fixed Face Unlock HAL (`face@1.0`) permissions & SELinux context
+- Fixed audio & Bluetooth VINTF compatibility on Exynos 9820
 
 # ArtisanROM changelog
 
