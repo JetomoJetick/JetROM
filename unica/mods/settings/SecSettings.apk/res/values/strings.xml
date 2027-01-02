@@ -77,4 +77,9 @@
     <string name="unica_bixby_action_title">Bixby key action</string>
     <string name="unica_full_aod_title">Full-screen AOD (Full AOD)</string>
     <string name="unica_full_aod_summary">Show lockscreen wallpaper on Always On Display</string>
+    <string name="unica_uv_preset_title">Undervolt preset</string>
+    <string name="unica_uv_big_title">Big CPU undervolt</string>
+    <string name="unica_uv_mid_title">Middle CPU undervolt</string>
+    <string name="unica_uv_lit_title">Little CPU undervolt</string>
+    <string name="unica_uv_g3d_title">GPU undervolt</string>
 </resources>

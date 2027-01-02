@@ -63,4 +63,9 @@
     <string name="unica_bixby_action_title">Действие клавиши Bixby</string>
     <string name="unica_full_aod_title">Полноэкранный AOD (Full AOD)</string>
     <string name="unica_full_aod_summary">Показывать обои экрана блокировки в режиме Always On Display</string>
+    <string name="unica_uv_preset_title">Пресет андервольта</string>
+    <string name="unica_uv_big_title">Андервольт Big CPU</string>
+    <string name="unica_uv_mid_title">Андервольт Middle CPU</string>
+    <string name="unica_uv_lit_title">Андервольт Little CPU</string>
+    <string name="unica_uv_g3d_title">Андервольт GPU</string>
 </resources>
