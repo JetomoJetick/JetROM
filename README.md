@@ -12,7 +12,7 @@
 <p align="center">JetROM <i>Aether</i> is a work-in-progress custom firmware for Samsung Galaxy devices.</p>
 
 <p align="center">
-  <a href="https://github.com/JetomoJetick/JetROM/issues">🚀 issues</a>
+  <a href="https://github.com/JetomoJetick/JetROM/issues">🚀 Issues</a>
   •
   <a href="https://discord.gg/gh3tZus7WQ">💬 Discord</a>
   •
@@ -24,13 +24,13 @@
 # What is JetROM Aether?
 JetROM Aether is a work-in-progress custom firmware for Samsung Galaxy devices.
 
-It's based on the latest and greatest iteration of Samsung's UX and it also includes additional features and tweaks to ensure the best possible experience out of the box.
+It is based on the latest and greatest iteration of Samsung's UX and includes additional features and tweaks to ensure the best possible experience out of the box.
 
-It is based on the UN1CA build system which allows automatic downloading/extraction of the firmware, applying the required patches and generating a flashable zip package for the specified target device.
+It is built on the UN1CA build system, which handles automatic downloading and extraction of the base firmware, applying the required patches, and generating a flashable ZIP package for the target device.
 
-JetROM Aether supports devices using the Exynos 9820 SoC
+JetROM Aether supports devices powered by the Exynos 9820 SoC (currently Galaxy S10 / `beyond1lte`).
 
-Any form of contribution, suggestions, bug report or feature request for the project will be welcome.
+Any form of contribution, suggestion, bug report, or feature request for the project is welcome.
 
 # Features
 ### Core features:
@@ -75,8 +75,9 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 ### JetROM-exclusive features:
 - Integrated OTA updates app (beta)
 - Completely upstreamed kernels*
-- FullAOD switch (faster AOD burning)
+- FullAOD switch (faster AOD burn-in warning)
 - Undervoltage settings
+- Working ported NPU through stock S10 compiler (WIP)
 
 \* Exynos9820
 
