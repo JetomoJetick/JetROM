@@ -2,9 +2,10 @@
 
 # 4.0.2
 - Added Galaxy S10 (Exynos 9820)
-
-
----
+- Compiled NPU
+- Add FullAOD setting
+- Add Undervolt settings
+- OTA for JetROM (beta)
 
 # ArtisanROM changelog
 
